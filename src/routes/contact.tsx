@@ -16,7 +16,7 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const NYE = ["NYE @ Ahau", "NYE @ Papaya Playa Project", "NYE @ Nomade", "NYE @ Gitano Beach & Jungle", "Renaissance @ Zamna", "Not sure yet"];
+const NYE = ["NYE @ Ahau", "NYE @ Papaya Playa Project", "NYE @ Nomade", "NYE @ Kookay", "NYE @ Gitano Beach & Jungle", "Renaissance @ Zamna", "Not sure yet"];
 const TABLES = ["Zamna", "Tehmplo", "Day Zero", "Papaya Playa", "Nomade"];
 const NEEDS = ["Event tickets", "VIP tables", "Villa", "Ground transportation", "Restaurants & beach clubs", "Yacht / catamaran", "Private event"];
 

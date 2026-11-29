@@ -100,8 +100,10 @@ function Calendar_() {
 }
 
 function Nights() {
-  // every night with a flyer, strictly by date
-  const list = readyEvents.filter((e) => e.flyer && !e.skipGrid).sort((a, b) => a.date.localeCompare(b.date));
+  const now = useToday();
+  const todayIso = now ? `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}` : "";
+  // every night with a flyer, strictly by date; nights that already happened drop off on their own
+  const list = readyEvents.filter((e) => e.flyer && !e.skipGrid && (!todayIso || e.date >= todayIso)).sort((a, b) => a.date.localeCompare(b.date));
   return (
     <section id="nights" className="sec wrap" aria-labelledby="nt-h">
       <Eyebrow>The nights</Eyebrow>
