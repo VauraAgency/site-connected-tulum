@@ -1104,6 +1104,16 @@ export type TEvent = {
 };
 
 const rawEvents: TEvent[] = [
+  // ---- Papaya Playa Project Saturdays
+  { date: "2026-12-05", title: "The New Moon", venue: "Papaya Playa Project", type: "Beach club", time: "9:00 PM", lineup: "Shonky, Gerr", desc: "A ritual of new beginnings. Dinner from 6 to 11 PM, last entry 12:50 AM.", flyer: u("/assets/flyers/ppp-dec5.webp"), flyerH: 1200, ready: true, manual: true, ticketUrl: "https://tf.link/wp3kr6ou", bg: img.beachClub },
+  { date: "2026-12-12", title: "Starlight", venue: "Papaya Playa Project", type: "Beach club", time: "9:00 PM", lineup: "Jim Rider, Angel-A", desc: "A night under the stars. Dinner from 6 to 11 PM, last entry 12:50 AM.", flyer: u("/assets/flyers/ppp-dec12.webp"), flyerH: 1600, ready: true, manual: true, ticketUrl: "https://tf.link/mwpo5y0g", bg: img.beachClub },
+  { date: "2026-12-19", title: "Anniversary at Papaya Playa Project", venue: "Papaya Playa Project", type: "Beach club", time: "9:00 PM", lineup: "Nancy Kyd b2b Freshh!, O.S.O. b2b Gaviño, AWA b2b Fher Uribe", desc: "Papaya Playa Project anniversary. Dinner from 6 to 11 PM, last entry 12:50 AM.", flyer: u("/assets/flyers/ppp-dec19.webp"), flyerH: 1600, ready: true, manual: true, ticketUrl: "https://tf.link/ezltgy1n", bg: img.beachClub },
+  { date: "2026-12-26", title: "The Full Moon", venue: "Papaya Playa Project", type: "Beach club", time: "9:00 PM", lineup: "Giz, Karla Mercedes", desc: "A celebration of life. Dinner from 6 to 11 PM, last entry 12:50 AM.", flyer: u("/assets/flyers/ppp-dec26.webp"), flyerH: 1600, ready: true, manual: true, ticketUrl: "https://tf.link/rv1rtn7r", bg: img.beachClub },
+  // ---- Dec 27 to 29
+  { date: "2026-12-27", title: "Baron b2b Dorian Craft at Bonbonniere", venue: "Bonbonniere Tulum", type: "Night club", time: "10:00 PM", lineup: "Baron b2b Dorian Craft, Rami b2b Leonardo, Miul", desc: "Ancestral Soul presents", flyer: u("/assets/flyers/baron-dorian-craft.webp"), flyerH: 1599, ready: true, manual: true, bg: img.party },
+  { date: "2026-12-28", title: "The Gardens of Babylon at Kookay", venue: "Kookay Tulum", type: "Beach club", time: "10:00 PM", desc: "The Gardens of Babylon: The Return to Tulum.", flyer: u("/assets/flyers/gardens-of-babylon.webp"), flyerH: 1600, ready: true, manual: true, bg: img.beachClub },
+  { date: "2026-12-29", title: "Juno at Bonbonniere", venue: "Bonbonniere Tulum", type: "Night club", time: "10:00 PM", lineup: "Juno, Ruben Alegre, Xandro", desc: "Ruben Alegre / Xandro", flyer: u("/assets/flyers/juno.webp"), flyerH: 1600, ready: true, manual: true, bg: img.party },
+  { date: "2027-01-03", title: "Marten Lou at Bonbonniere", venue: "Bonbonniere Tulum", type: "Night club", time: "10:00 PM", lineup: "Marten Lou, Rami b2b Leonardo, Renê", desc: "Ancestral Soul presents", flyer: u("/assets/flyers/marten-lou.webp"), flyerH: 1600, ready: true, manual: true, bg: img.party },
   // ---- Dec 31 · New Year's Eve
   { date: "2026-12-31", title: "NYE Dinner at Casa Malca", venue: "Casa Malca", type: "Dinner only", time: "8:00 PM", desc: "Beachfront dinner experience", flyer: u("/assets/flyers/casa-malca.webp"), flyerH: 1740, ready: true, manual: true, bg: img.villaBeach,
     prices: [{ label: "Adult, early", mxn: 4360 }, { label: "Child 6 to 12, early", mxn: 2183 }], priceNote: "Early rate through Dec 21. Regular $6,216 adult / $3,180 child. Includes VAT and service." },
@@ -1111,7 +1121,7 @@ const rawEvents: TEvent[] = [
     prices: [{ label: "Dinner + party", mxn: 9000 }, { label: "Party only, early bird", mxn: 4200 }] },
   { date: "2026-12-31", title: "Renaissance Tulum NYE", venue: "Zamna Tulum", type: "Festival", time: "10:00 PM", lineup: "Ida Engberg, Maceo Plex, Sasha, Sébastien Léger, Sirsax, Unders, Vhaera", flyer: u("/assets/flyers/renaissance.webp"), flyerVideo: u("/assets/flyers/renaissance.mp4"), flyerH: 1600, ready: true, festival: "zamna", key: true, manual: true, bg: img.festival,
     prices: [{ label: "General, early", mxn: 1925 }, { label: "VIP, early", mxn: 4130 }], table: "Tables from $3,200 USD" },
-  { date: "2026-12-31", title: "NYE at Papaya Playa Project", venue: "Papaya Playa Project", type: "Dinner + party", desc: "Beachfront dinner or party only. The ticket link covers both.", flyer: u("/assets/flyers/papaya.webp"), flyerH: 1200, ready: true, ticketUrl: "https://tf.link/fkosugyk", bg: img.beachClub,
+  { date: "2026-12-31", title: "NYE at Papaya Playa Project", venue: "Papaya Playa Project", type: "Dinner + party", time: "9:00 PM", lineup: "Stephan Bodzin, Mathew Jonson, Supernova, Kelila, Nancy Kyd, Freshh!", desc: "Beachfront dinner or party only. The ticket link covers both.", flyer: u("/assets/flyers/papaya.webp"), flyerH: 1600, ready: true, ticketUrl: "https://tf.link/fkosugyk", bg: img.beachClub,
     prices: [{ label: "Dinner + party, early", mxn: 9790 }, { label: "Party only, early bird", mxn: 4697 }] },
   { date: "2026-11-28", title: "Joezi at Ikal Arena", venue: "Ikal Arena", type: "Beach club", time: "9:00 PM", lineup: "Joezi", desc: "Wave Society presents Joezi", flyer: u("/assets/flyers/joezi.webp"), flyerH: 1601, ready: true, manual: true, ticketUrl: "https://tf.link/dplgcklt", bg: img.party },
   { date: "2026-12-30", title: "Darco at Bonbonniere", venue: "Bonbonniere Tulum", type: "Night club", time: "10:00 PM", lineup: "Darco, Renê, Gio de Lira", desc: "Renê / Gio de Lira", flyer: u("/assets/flyers/darco.webp"), flyerH: 1600, ready: true, manual: true, bg: img.party },
@@ -1152,7 +1162,7 @@ const rawEvents: TEvent[] = [
   { date: "2027-01-09", title: "Franky Rizardo at Bagatelle", venue: "Bagatelle Tulum", type: "Beach club", time: "Doors 7:00 PM", lineup: "Franky Rizardo, Dualité, Mauro Torretta", desc: "Dualité / Mauro Torretta", flyer: u("/assets/flyers/franky-rizardo.webp"), flyerH: 1608, ready: true, manual: true, bg: img.beachClub },
   { date: "2027-01-10", title: "Adam Port, season closing", venue: "Zamna Tulum", type: "Festival", time: "10:00 PM", lineup: "Adam Port", flyer: u("/assets/flyers/adam-port.webp"), flyerH: 1600, ready: true, festival: "zamna", manual: true, bg: img.festival,
     prices: [{ label: "General, early", mxn: 1925 }, { label: "VIP, early", mxn: 7158 }] },
-  { date: "2027-01-01", title: "Tripolism at Bagatelle", venue: "Bagatelle Tulum", type: "Dinner + party", time: "8:00 PM", lineup: "Ruben Alegre, Fer Delgado", flyer: u("/assets/flyers/bagatelle-placeholder.webp"), flyerH: 1581, ready: true, manual: true, bg: img.beachClub },
+  { date: "2027-01-01", title: "Tripolism at Bagatelle", venue: "Bagatelle Tulum", type: "Dinner + party", time: "8:00 PM", lineup: "Ruben Alegre, Fer Delgado", flyer: u("/assets/flyers/tripolism.webp"), flyerH: 1600, ready: true, manual: true, bg: img.beachClub },
   { date: "2027-01-02", title: "Yamagucci at Bagatelle", venue: "Bagatelle Tulum", type: "Beach club", time: "8:00 PM", lineup: "Yamagucci, Dor Danino, Xandro", flyer: u("/assets/flyers/bagatelle-placeholder.webp"), flyerH: 1581, ready: true, manual: true, bg: img.beachClub },
   { date: "2027-01-02", title: "Tom & Collins at Bonbonniere", venue: "Bonbonniere Tulum", type: "Night club", time: "10:00 PM", lineup: "Tom & Collins, Cuevas, Xandro", flyer: u("/assets/flyers/tom-collins.webp"), flyerH: 1600, ready: true, manual: true, bg: img.party },
   { date: "2027-01-03", title: "Lee Burridge presents All Day I Dream", venue: "Bagatelle Tulum", type: "Beach club", time: "7:00 PM to 1:00 AM", lineup: "Lee Burridge", flyer: u("/assets/flyers/lee-burridge.webp"), flyerH: 1600, ready: true, manual: true, bg: img.beachClub },
@@ -1169,7 +1179,8 @@ export const soonEvents = events.filter((e) => !e.ready);
  * "View tables" button on the events that have a venue map. Files live in public/assets/tables.
  *   Zamna: one map + price page per night (every Zamna Tulum event), all nights as the fallback.
  *   Bagatelle: one page per night, Mahmut's page covers Jan 2 as well as Jan 5.
- *   &ME: the single Ikal Arena map. */
+ *   &ME: the single Ikal Arena map.
+ *   Bonbonniere: one page per night (Dec 30, Dec 31, Jan 1, Jan 2, Jan 5). Tehmplo: Solomun Jan 7. PPP: Cheetah Print Jan 5. Nomade: NYE. */
 export type TableMap = { title: string; pages: { src: string; alt: string }[] };
 const tbl = (name: string) => u(`/assets/tables/${name}.webp`);
 
@@ -1190,6 +1201,10 @@ const BAGATELLE_NIGHTS: Record<string, string> = {
   "2026-12-31": "dec31", "2027-01-02": "jan5", "2027-01-04": "jan4", "2027-01-05": "jan5", "2027-01-08": "jan8", "2027-01-09": "jan9",
 };
 
+const BONBONNIERE_NIGHTS: Record<string, string> = {
+  "2026-12-30": "dec30", "2026-12-31": "dec31", "2027-01-01": "jan1", "2027-01-02": "jan2", "2027-01-05": "jan5",
+};
+
 export function tableMapFor(e: TEvent): TableMap | null {
   if (e.venue === "Zamna Tulum" || e.festival === "zamna") {
     const n = ZAMNA_NIGHTS[e.date];
@@ -1200,6 +1215,21 @@ export function tableMapFor(e: TEvent): TableMap | null {
   if (e.venue === "Bagatelle Tulum") {
     const k = BAGATELLE_NIGHTS[e.date] || "jan5";
     return { title: "Bagatelle Tulum tables", pages: [{ src: tbl(`bagatelle-${k}`), alt: "Bagatelle Tulum VIP table map and prices" }] };
+  }
+  if (e.venue === "Bonbonniere Tulum") {
+    const k = BONBONNIERE_NIGHTS[e.date];
+    return k
+      ? { title: "Bonbonniere Tulum tables", pages: [{ src: tbl(`bonbonniere-${k}`), alt: `Bonbonniere Tulum table zones and prices, ${e.title}` }] }
+      : { title: "Bonbonniere Tulum tables", pages: Object.values(BONBONNIERE_NIGHTS).map((k2) => ({ src: tbl(`bonbonniere-${k2}`), alt: "Bonbonniere Tulum table zones and prices" })) };
+  }
+  if (e.venue === "Tehmplo" && e.date === "2027-01-07") {
+    return { title: "Tehmplo tables, Solomun Jan 7", pages: [{ src: tbl("tehmplo-solomun"), alt: "Tehmplo Solomun Tulum table layout and pricing, Jan 7" }] };
+  }
+  if (e.venue === "Papaya Playa Project" && e.date === "2027-01-05") {
+    return { title: "Papaya Playa Project tables, Cheetah Print", pages: [{ src: tbl("ppp-jan5"), alt: "Papaya Playa Project Cheetah Print table map and prices, Jan 5" }] };
+  }
+  if (e.venue === "Nomade" && e.date === "2026-12-31") {
+    return { title: "Nomade NYE tables", pages: [{ src: tbl("nomade-dec31"), alt: "Nomade NYE Return table map and prices, Dec 31" }] };
   }
   if (e.venue === "Ikal Arena" && e.title.includes("&ME")) {
     return { title: "&ME Tulum tables", pages: [{ src: tbl("me-tulum"), alt: "&ME Tulum table map and prices, Ikal Arena" }] };
