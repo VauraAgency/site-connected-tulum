@@ -1087,3 +1087,13 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .ev__ctas > .cta-table:not(:nth-child(2):last-child) { font-size: 13px; }
 /* equal height per row only, so short rows do not inherit the tallest card on the page */
 @media (min-width: 761px) { .evgrid { grid-auto-rows: auto; } }
+
+/* money overview: two rows of three, kept 3-across on phones */
+.pt__sumblock { display: flex; flex-direction: column; gap: 10px; position: relative; }
+@media (max-width: 640px) {
+  .pt__sumblock { gap: 8px; }
+  .pt__sumrow.pt__sumrow--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .pt__sumrow--3 .pt__stat { padding: 9px 9px; }
+  .pt__sumrow--3 .pt__stat b { font-size: 15px; }
+  .pt__sumrow--3 .pt__statl, .pt__sumrow--3 .pt__statsub { font-size: 10.5px; }
+}

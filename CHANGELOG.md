@@ -3,6 +3,7 @@
 Kept for client reporting and records. Newest first.
 
 ## 2026-12-19
+- Portal reservations: the money overview now fills in automatically from all live reservations (not just completed ones): Sales booked, Deposits taken, Balance due, Commission, Collected and Still to collect, per currency. Cancelled reservations are left out.
 - Renamed "Inquire about a table" buttons to "Table inquiries" site-wide.
 - Event cards (home carousel and events page): every card in a row is now the same height. Flyers share one frame, titles and descriptions are clamped, and the Get tickets / View tables / Inquire about a table buttons sit at the bottom with matching heights, so they line up across cards. Checked on mobile and desktop.
 - Team portal: added self-serve password reset ("Forgot password?" on the sign-in screen, emailed reset link, set-new-password screen, expired-link message).

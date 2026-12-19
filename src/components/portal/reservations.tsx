@@ -199,27 +199,37 @@ export function ReservationsView({ res, agents, onOpen, onCompleted, onCollected
   );
 }
 
-/** Totals for completed reservations, one row per currency. */
+/** Money overview for every live (not cancelled) reservation, one block per currency: what was booked, what is already in, and the commission. */
 function Summary({ res, today }: { res: Reservation[]; today: string }) {
-  const done = res.filter((r) => r.res_status === "completed");
-  const curs: Currency[] = done.length ? CURRENCIES.filter((c) => done.some((r) => r.currency === c)) : ["USD"];
+  const live = res.filter((r) => r.res_status !== "cancelled");
+  const curs: Currency[] = live.length ? CURRENCIES.filter((c) => live.some((r) => r.currency === c)) : ["USD"];
   return (
     <div className="pt__sums">
       {curs.map((c) => {
-        const rows = done.filter((r) => r.currency === c);
-        const live = rows.filter((r) => r.commission_status !== "written_off");
+        const rows = live.filter((r) => r.currency === c);
+        const done = rows.filter((r) => r.res_status === "completed");
+        const comm = rows.filter((r) => r.commission_status !== "written_off");
         const sales = rows.reduce((s, r) => s + r.total_amount, 0);
-        const earned = live.reduce((s, r) => s + r.commission_amount, 0);
-        const got = live.reduce((s, r) => s + r.commission_collected, 0);
+        const deposits = rows.reduce((s, r) => s + r.amount_paid, 0);
+        const balance = rows.reduce((s, r) => s + balanceDue(r), 0);
+        const earned = comm.reduce((s, r) => s + r.commission_amount, 0);
+        const earnedDone = done.filter((r) => r.commission_status !== "written_off").reduce((s, r) => s + r.commission_amount, 0);
+        const got = comm.reduce((s, r) => s + r.commission_collected, 0);
         const owed = rows.reduce((s, r) => s + commOutstanding(r), 0);
-        const late = rows.filter((r) => commOverdue(r, today)).length;
+        const late = done.filter((r) => commOverdue(r, today)).length;
         return (
-          <div key={c} className="pt__sumrow" aria-label={`Completed reservations totals in ${c}`}>
+          <div key={c} className="pt__sumblock" aria-label={`Totals in ${c}`}>
             {curs.length > 1 && <span className="pt__cur">{c}</span>}
-            <Stat label="Sales" value={money(sales, c)} sub={`${rows.length} completed`} />
-            <Stat label="Commission earned" value={money(earned, c)} />
-            <Stat label="Collected" value={money(got, c)} />
-            <Stat label="Still to collect" value={money(owed, c)} sub={late ? `${late} overdue` : undefined} bad={late > 0} />
+            <div className="pt__sumrow pt__sumrow--3">
+              <Stat label="Sales booked" value={money(sales, c)} sub={`${rows.length} reservation${rows.length === 1 ? "" : "s"} · ${done.length} completed`} />
+              <Stat label="Deposits taken" value={money(deposits, c)} />
+              <Stat label="Balance due" value={money(balance, c)} />
+            </div>
+            <div className="pt__sumrow pt__sumrow--3">
+              <Stat label="Commission" value={money(earned, c)} sub={`${money(earnedDone, c)} on completed`} />
+              <Stat label="Collected" value={money(got, c)} />
+              <Stat label="Still to collect" value={money(owed, c)} sub={late ? `${late} overdue` : undefined} bad={late > 0} />
+            </div>
           </div>
         );
       })}
