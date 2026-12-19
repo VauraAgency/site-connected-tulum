@@ -375,10 +375,12 @@ export function Carousel({
         if (window.innerWidth < 761) { el.style.height = ""; return; }
         const r = el.getBoundingClientRect();
         let h = 0;
+        kids.forEach((k) => { k.style.alignSelf = "flex-start"; }); // measure each card's own height (cards are stretched to match otherwise)
         kids.forEach((k) => {
           const kr = k.getBoundingClientRect();
           if (kr.right > r.left + 40 && kr.left < r.right - 40) h = Math.max(h, k.offsetHeight);
         });
+        kids.forEach((k) => { k.style.alignSelf = ""; });
         if (h) el.style.height = `${h + 4}px`;
       }
     };

@@ -152,7 +152,7 @@ export function NightCard({ e }: { e: TEvent }) {
             {e.flyerVideo ? (
               <video className="ev__img" src={e.flyerVideo} poster={e.flyer} autoPlay muted loop playsInline preload="none" aria-label={`${name} flyer`} width={900} height={e.flyerH || 1600} style={{ aspectRatio: `900 / ${e.flyerH || 1600}` }} />
             ) : (
-              <img className="ev__img" src={e.flyer} alt={`${name} flyer`} loading="lazy" width={900} height={e.flyerH || 1125} style={{ aspectRatio: `900 / ${e.flyerH || 1125}` }} />
+              <img className={`ev__img ${(e.flyerH || 1125) >= 1500 ? "ev__img--fill" : "ev__img--fit"}`} src={e.flyer} alt={`${name} flyer`} loading="lazy" width={900} height={e.flyerH || 1125} style={{ aspectRatio: `900 / ${e.flyerH || 1125}` }} />
             )}
           </button>
         ) : <Poster e={e} />}
@@ -164,7 +164,7 @@ export function NightCard({ e }: { e: TEvent }) {
         </div>
       )}
       <div className="ev__b">
-        <p className="mono">{d.wk} · {e.venue}{e.time ? ` · ${e.time}` : ""}</p>
+        <p className="mono ev__meta"><span>{d.wk}{e.time ? ` · ${e.time}` : ""}</span><span>{e.venue}</span></p>
         <h3>{name}</h3>
         {e.desc && <p className="ev__lu">{e.desc}</p>}
         <Prices e={e} />
