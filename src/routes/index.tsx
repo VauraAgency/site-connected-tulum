@@ -65,7 +65,7 @@ function Hero() {
         </p>
         <div className="hero__ctas">
           <a className="cta-hero" href="#season">See every night <Arrow /></a>
-          <InquireBtn className="cta-wa" ctx={{ kind: "table", title: "High Season 2027" }}><WaGlyph /> Inquire about a table</InquireBtn>
+          <InquireBtn className="cta-wa" ctx={{ kind: "table", title: "High Season 2027" }}><WaGlyph /> Table inquiries</InquireBtn>
         </div>
         <ul className="hero__trust mono">
           <li>Zamna</li><li>Tehmplo</li><li>Day Zero</li><li>Transport</li><li>24/7</li>

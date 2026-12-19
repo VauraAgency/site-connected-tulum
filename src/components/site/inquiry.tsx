@@ -111,7 +111,7 @@ const VERB: Record<InquiryCtx["kind"], string> = {
   general: "plan a Tulum trip",
 };
 const HEAD: Record<InquiryCtx["kind"], string> = {
-  table: "Inquire about a table",
+  table: "Table inquiries",
   tickets: "Get tickets",
   reservation: "Request a reservation",
   general: "Plan your trip",

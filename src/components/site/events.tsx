@@ -81,7 +81,7 @@ export function ViewTablesBtn({ e, className = "cta-table" }: { e: TEvent; class
             <div className="tbx__pages">
               {map.pages.map((p) => <img key={p.src} src={p.src} alt={p.alt} loading="lazy" decoding="async" />)}
             </div>
-            <InquireBtn className="cta-hero tbx__cta" ctx={{ kind: "table", title: evName(e), venue: e.venue, date: e.date }}>Inquire about a table</InquireBtn>
+            <InquireBtn className="cta-hero tbx__cta" ctx={{ kind: "table", title: evName(e), venue: e.venue, date: e.date }}>Table inquiries</InquireBtn>
           </div>
         </div>,
         document.body,
@@ -94,7 +94,7 @@ export function TableBtn({ e, className = "cta-table" }: { e: TEvent; className?
   if (e.cta === "reserve") return null;
   return (
     <InquireBtn className={className} ctx={{ kind: "table", title: evName(e), venue: e.venue, date: e.date }}>
-      Inquire about a table
+      Table inquiries
     </InquireBtn>
   );
 }

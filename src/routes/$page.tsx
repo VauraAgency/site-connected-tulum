@@ -207,7 +207,7 @@ function Festival({ p }: { p: FestivalPage }) {
           <p className="fhero__lead">{p.lead}</p>
           <div className="hero__ctas">
             <a className="cta-hero" href="#nights">See the nights <Arrow /></a>
-            <InquireBtn className="cta-wa" ctx={{ kind: "table", title: p.h1a }}><WaGlyph /> Inquire about a table</InquireBtn>
+            <InquireBtn className="cta-wa" ctx={{ kind: "table", title: p.h1a }}><WaGlyph /> Table inquiries</InquireBtn>
           </div>
         </div>
       </section>
