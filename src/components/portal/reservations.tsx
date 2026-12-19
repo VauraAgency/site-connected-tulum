@@ -203,9 +203,18 @@ export function ReservationsView({ res, agents, onOpen, onCompleted, onCollected
 function Summary({ res, today }: { res: Reservation[]; today: string }) {
   const live = res.filter((r) => r.res_status !== "cancelled");
   const curs: Currency[] = live.length ? CURRENCIES.filter((c) => live.some((r) => r.currency === c)) : ["USD"];
+  const [pick, setPick] = useState<Currency>("USD");
+  const shown: Currency = curs.includes(pick) ? pick : curs[0];
   return (
     <div className="pt__sums">
-      {curs.map((c) => {
+      {curs.length > 1 && (
+        <div className="pt__curtabs" role="tablist" aria-label="Currency">
+          {curs.map((c) => (
+            <button key={c} type="button" role="tab" aria-selected={c === shown} className={c === shown ? "on" : ""} onClick={() => setPick(c)}>{c === "MXN" ? "Pesos (MXN)" : c === "USD" ? "USD" : c}</button>
+          ))}
+        </div>
+      )}
+      {[shown].map((c) => {
         const rows = live.filter((r) => r.currency === c);
         const done = rows.filter((r) => r.res_status === "completed");
         const comm = rows.filter((r) => r.commission_status !== "written_off");
@@ -219,7 +228,6 @@ function Summary({ res, today }: { res: Reservation[]; today: string }) {
         const late = done.filter((r) => commOverdue(r, today)).length;
         return (
           <div key={c} className="pt__sumblock" aria-label={`Totals in ${c}`}>
-            {curs.length > 1 && <span className="pt__cur">{c}</span>}
             <div className="pt__sumrow pt__sumrow--3">
               <Stat label="Sales booked" value={money(sales, c)} sub={`${rows.length} reservation${rows.length === 1 ? "" : "s"} · ${done.length} completed`} />
               <Stat label="Deposits taken" value={money(deposits, c)} />

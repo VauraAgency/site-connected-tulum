@@ -1097,3 +1097,6 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   .pt__sumrow--3 .pt__stat b { font-size: 15px; }
   .pt__sumrow--3 .pt__statl, .pt__sumrow--3 .pt__statsub { font-size: 10.5px; }
 }
+.pt__curtabs { display: inline-flex; align-self: flex-start; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+.pt__curtabs button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; min-height: 34px; }
+.pt__curtabs button.on { background: var(--ink); color: var(--bg); }
