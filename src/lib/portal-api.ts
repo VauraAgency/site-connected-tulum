@@ -290,6 +290,65 @@ export async function signIn(email: string, password: string) {
 
 export function signOut() { writeSession(null); }
 
+/* ------------------------------------------------------------ password reset */
+/** Emails a reset link that comes back to /portal. (Supabase: Auth > URL Configuration must allow this address.) */
+export async function requestPasswordReset(email: string) {
+  if (!isLive()) throw new Error("Password reset isn't available in preview mode.");
+  const redirect = `${window.location.origin}/portal`;
+  const r = await fetch(`${PORTAL.url}/auth/v1/recover?redirect_to=${encodeURIComponent(redirect)}`, {
+    method: "POST",
+    headers: { apikey: PORTAL.anonKey, "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email.trim() }),
+  });
+  if (r.status === 429) throw new Error("Too many tries. Wait a minute and try again.");
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    throw new Error(j.msg || j.message || "Couldn't send the email. Try again in a minute.");
+  }
+}
+
+export type RecoveryLink = { kind: "ready"; accessToken: string; refreshToken: string; expiresIn: number } | { kind: "error"; message: string };
+
+/** Reads the reset link we were opened with (tokens arrive in the #hash), then removes it from the address bar. */
+export function takeRecoveryLink(): RecoveryLink | null {
+  if (typeof window === "undefined" || !window.location.hash) return null;
+  const h = new URLSearchParams(window.location.hash.slice(1));
+  const clear = () => window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  if (h.get("error") || h.get("error_code")) {
+    clear();
+    const expired = /expired|invalid/i.test(`${h.get("error_code")} ${h.get("error_description")}`);
+    return { kind: "error", message: expired ? "That reset link expired or was already used. Request a new one." : "That reset link didn't work. Request a new one." };
+  }
+  if (h.get("type") === "recovery" && h.get("access_token")) {
+    const link: RecoveryLink = { kind: "ready", accessToken: h.get("access_token")!, refreshToken: h.get("refresh_token") || "", expiresIn: Number(h.get("expires_in")) || 3600 };
+    clear();
+    return link;
+  }
+  return null;
+}
+
+/** Sets the new password using the reset link's token, then signs the person in. */
+export async function setNewPassword(link: { accessToken: string; refreshToken: string; expiresIn: number }, password: string) {
+  const r = await fetch(`${PORTAL.url}/auth/v1/user`, {
+    method: "PUT",
+    headers: { apikey: PORTAL.anonKey, Authorization: `Bearer ${link.accessToken}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const m = String(j.msg || j.message || j.error_description || "");
+    if (/same|different/i.test(m)) throw new Error("Pick a password you haven't used before.");
+    if (r.status === 401 || r.status === 403) throw new Error("That reset link expired. Request a new one.");
+    throw new Error(m || "Couldn't save the new password. Try again.");
+  }
+  writeSession({
+    access_token: link.accessToken,
+    refresh_token: link.refreshToken,
+    expires_at: Math.floor(Date.now() / 1000) + link.expiresIn,
+    email: j.email || "",
+  });
+}
+
 async function token(): Promise<string> {
   let s = readSession();
   if (!s) throw new Error("Please sign in again");

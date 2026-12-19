@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { u } from "../../lib/url";
 import { events } from "../../content/site";
 import {
-  STATUSES, SERVICES, actionsToCsv, blankAction, blankAgent, blankEntry, blankReservation, currentEmail, deleteEntry, fetchRole, hasSession, isLegacy, isLive,
+  STATUSES, SERVICES, actionsToCsv, blankAction, blankAgent, blankEntry, blankReservation, currentEmail, deleteEntry, fetchRole, hasSession, isLegacy, isLive, requestPasswordReset, setNewPassword, takeRecoveryLink, type RecoveryLink,
   listActions, listAgentSales, listAgents, listEntries, listRefEvents, listReservations, reservationsToCsv, saveAction, saveEntry, saveReservation, signIn, signOut, toCsv,
   type Action, type ActionInput, type Agent, type AgentInput, type AgentSale, type Entry, type EntryInput, type RefEvent, type Reservation, type ReservationInput, type Role, type Status,
 } from "../../lib/portal-api";
@@ -33,7 +33,8 @@ export function PortalApp() {
   const [authed, setAuthed] = useState(false);
   const [role, setRole] = useState<Role | null>(null);
   const [roleErr, setRoleErr] = useState("");
-  useEffect(() => { setMounted(true); setAuthed(hasSession()); }, []);
+  const [recovery, setRecovery] = useState<RecoveryLink | null>(null);
+  useEffect(() => { setRecovery(takeRecoveryLink()); setMounted(true); setAuthed(hasSession()); }, []);
 
   const out = () => { signOut(); setRole(null); setAuthed(false); };
   const loadRole = () => {
@@ -45,6 +46,15 @@ export function PortalApp() {
   useEffect(() => { if (authed && !role) loadRole(); }, [authed]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!mounted) return <div className="pt__boot">Loading…</div>;
+  if (recovery) {
+    return (
+      <ResetPassword
+        link={recovery}
+        onDone={() => { setRecovery(null); setRole(null); setAuthed(true); loadRole(); }}
+        onBack={() => { setRecovery(null); setAuthed(false); }}
+      />
+    );
+  }
   if (!authed) return <Login onDone={() => setAuthed(true)} />;
   if (roleErr) return <div className="pt__boot"><p className="pt__err" role="alert">{roleErr}</p><button className="pt__btn" onClick={loadRole}>Try again</button></div>;
   if (!role) return <div className="pt__boot">Loading…</div>;
@@ -64,27 +74,100 @@ export function PortalApp() {
 }
 
 /* ------------------------------------------------------------------ login */
-function Login({ onDone }: { onDone: () => void }) {
+function Login({ onDone, notice }: { onDone: () => void; notice?: string }) {
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [forgot, setForgot] = useState(false);
+  const [sent, setSent] = useState(false);
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     setBusy(true); setErr("");
     try { await signIn(email, pw); onDone(); } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   };
+  const sendReset = async (ev: React.FormEvent) => {
+    ev.preventDefault();
+    setBusy(true); setErr("");
+    try { await requestPasswordReset(email); setSent(true); } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
+  };
+  if (forgot) {
+    return (
+      <div className="pt__login">
+        <form className="pt__card pt__loginc" onSubmit={sendReset}>
+          <img src={u("/assets/logo-mark.svg")} alt="" width={44} height={44} />
+          <h1 className="pt__h">Reset your password</h1>
+          {sent ? (
+            <>
+              <p className="pt__sub" role="status">If {email.trim()} has access, a reset link is on its way. Check your inbox (and spam), then open the link on this device.</p>
+              <button type="button" className="pt__btn pt__btn--p" onClick={() => { setForgot(false); setSent(false); }}>Back to sign in</button>
+            </>
+          ) : (
+            <>
+              <p className="pt__sub">Enter your email and we'll send you a link to set a new password.</p>
+              <label className="pt__f">Email<input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+              {err && <p className="pt__err" role="alert">{err}</p>}
+              <button className="pt__btn pt__btn--p" disabled={busy}>{busy ? "Sending…" : "Send reset link"}</button>
+              <button type="button" className="pt__link" onClick={() => { setForgot(false); setErr(""); }}>← Back to sign in</button>
+            </>
+          )}
+        </form>
+      </div>
+    );
+  }
   return (
     <div className="pt__login">
       <form className="pt__card pt__loginc" onSubmit={submit}>
         <img src={u("/assets/logo-mark.svg")} alt="" width={44} height={44} />
         <h1 className="pt__h">Team log</h1>
         <p className="pt__sub">Connected Tulum. Sign in to see your clients and follow-ups.</p>
+        {notice && <p className="pt__sub" role="status">{notice}</p>}
         <label className="pt__f">Email<input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         <label className="pt__f">Password<input type="password" autoComplete="current-password" required value={pw} onChange={(e) => setPw(e.target.value)} /></label>
         {err && <p className="pt__err" role="alert">{err}</p>}
         <button className="pt__btn pt__btn--p" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+        <button type="button" className="pt__link" onClick={() => { setForgot(true); setErr(""); }}>Forgot password?</button>
         <a className="pt__link" href={u("/")}>← Back to the site</a>
+      </form>
+    </div>
+  );
+}
+
+/** Opened from the emailed reset link: pick a new password, then land signed in. */
+function ResetPassword({ link, onDone, onBack }: { link: RecoveryLink; onDone: () => void; onBack: () => void }) {
+  const [pw, setPw] = useState("");
+  const [pw2, setPw2] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (link.kind === "error") {
+    return (
+      <div className="pt__login">
+        <div className="pt__card pt__loginc">
+          <img src={u("/assets/logo-mark.svg")} alt="" width={44} height={44} />
+          <h1 className="pt__h">Link expired</h1>
+          <p className="pt__err" role="alert">{link.message}</p>
+          <button className="pt__btn pt__btn--p" onClick={onBack}>Back to sign in</button>
+        </div>
+      </div>
+    );
+  }
+  const submit = async (ev: React.FormEvent) => {
+    ev.preventDefault();
+    if (pw.length < 8) { setErr("Use at least 8 characters."); return; }
+    if (pw !== pw2) { setErr("Those passwords don't match."); return; }
+    setBusy(true); setErr("");
+    try { await setNewPassword(link, pw); onDone(); } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
+  };
+  return (
+    <div className="pt__login">
+      <form className="pt__card pt__loginc" onSubmit={submit}>
+        <img src={u("/assets/logo-mark.svg")} alt="" width={44} height={44} />
+        <h1 className="pt__h">Set a new password</h1>
+        <p className="pt__sub">Choose a new password for the team log. At least 8 characters.</p>
+        <label className="pt__f">New password<input type="password" autoComplete="new-password" required minLength={8} value={pw} onChange={(e) => setPw(e.target.value)} /></label>
+        <label className="pt__f">Confirm password<input type="password" autoComplete="new-password" required minLength={8} value={pw2} onChange={(e) => setPw2(e.target.value)} /></label>
+        {err && <p className="pt__err" role="alert">{err}</p>}
+        <button className="pt__btn pt__btn--p" disabled={busy}>{busy ? "Saving…" : "Save and sign in"}</button>
       </form>
     </div>
   );
