@@ -2,6 +2,11 @@
 
 Kept for client reporting and records. Newest first.
 
+## 2026-12-22
+- Synced the High Season Calendar sheet: 8 new nights (NYE at Zamna on the Beach, Patrice Bäumel, Claptone, Cocoon, Samm b2b Ajna, Camelphat grand opening, Âme Live & Jimi Jules, Nido), all with real flyers and ticket links.
+- Real flyers for Gala Ibiza and Summerians (replacing placeholders).
+- Ticket links added for Pablo Fierro, Pyramid, Korolova, Day Care, DJ Tennis and Acid Pauli (they were WhatsApp only). Start times updated per the sheet: Pablo Fierro, Pyramid and Korolova 6:00 PM, Day Care 12:00 PM.
+
 ## 2026-12-19
 - Portal reservations: the money overview now fills in automatically from all live reservations (not just completed ones): Sales booked, Deposits taken, Balance due, Commission, Collected and Still to collect, one currency at a time with a USD / Pesos toggle. Cancelled reservations are left out.
 - Renamed "Inquire about a table" buttons to "Table inquiries" site-wide.
