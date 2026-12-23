@@ -2,6 +2,12 @@
 
 Kept for client reporting and records. Newest first.
 
+## 2026-12-23
+- Applied Hector's answers on the open calendar items: start times now follow the flyers (Cocoon 3:00 PM, Summerians doors 7:00 PM), Pyramid and Korolova at Zamna on the Beach now start at noon, and 7 Realms (Kuul, Jan 5) starts at noon.
+- Cheetah Print (Papaya Playa Project, Jan 5): the "View tables" map is now the Tier 2 map with the updated prices.
+- Confirmed Betical, Somma and Uvita is Dec 28, 2026. Zamna on the Beach tables stay as "Table inquiries" (WhatsApp) until their maps are ready.
+- Still waiting on real flyers for Guy Mantzur (Dec 29) and Nevermind by Ten Ibiza (Jan 15), and details for the Day Zero after party.
+
 ## 2026-12-22
 - Synced the High Season Calendar sheet: 8 new nights (NYE at Zamna on the Beach, Patrice Bäumel, Claptone, Cocoon, Samm b2b Ajna, Camelphat grand opening, Âme Live & Jimi Jules, Nido), all with real flyers and ticket links.
 - Real flyers for Gala Ibiza and Summerians (replacing placeholders).
