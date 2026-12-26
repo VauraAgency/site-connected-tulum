@@ -27,6 +27,13 @@ export function daysUntil(iso: string, from: Date) {
 /* ------------------------------------------------------------------ buttons */
 export function TicketBtn({ e, className = "cta-ticket" }: { e: TEvent; className?: string }) {
   const href = ticketHref(e);
+  if (e.cta === "table") {
+    return (
+      <InquireBtn className={className} ctx={{ kind: "table", title: evName(e), venue: e.venue, date: e.date }}>
+        Table inquiries <Arrow />
+      </InquireBtn>
+    );
+  }
   if (e.cta === "reserve" && e.ticketUrl) {
     return (
       <a className={className} href={e.ticketUrl} target="_blank" rel="noopener sponsored">
@@ -63,7 +70,7 @@ export function ViewTablesBtn({ e, className = "cta-table" }: { e: TEvent; class
     document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", k); document.body.style.overflow = prev; };
   }, [open]);
-  if (!map || e.cta === "reserve") return null;
+  if (!map || e.cta === "reserve" || e.cta === "table") return null;
   const d = fmtDate(e.date);
   return (
     <>
@@ -91,7 +98,7 @@ export function ViewTablesBtn({ e, className = "cta-table" }: { e: TEvent; class
 }
 
 export function TableBtn({ e, className = "cta-table" }: { e: TEvent; className?: string }) {
-  if (e.cta === "reserve") return null;
+  if (e.cta === "reserve" || e.cta === "table") return null;
   return (
     <InquireBtn className={className} ctx={{ kind: "table", title: evName(e), venue: e.venue, date: e.date }}>
       Table inquiries
@@ -105,11 +112,9 @@ const posterHue = (e: TEvent) => (e.festival === "zamna" ? "zamna" : e.festival 
 /** A designed poster stands in for the flyer until the real file is dropped into e.flyer. */
 function Poster({ e }: { e: TEvent }) {
   const name = evName(e);
-  const bg = e.bg || (e.festival === "tehmplo" || e.festival === "day-zero" ? img.cenote : e.festival ? img.festival : img.beachClub);
   const d = fmtDate(e.date);
   return (
     <div className={`ev__ph ev__ph--${posterHue(e)}`}>
-      <img src={bg} alt="" loading="lazy" width={800} height={1000} />
       <span className="ev__tag mono">{e.type || "Event"}</span>
       <div className="ev__ph-in">
         <span className="ev__ph-d">{dotDate(e.date)}</span>

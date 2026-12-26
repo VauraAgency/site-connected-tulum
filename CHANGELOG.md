@@ -2,6 +2,13 @@
 
 Kept for client reporting and records. Newest first.
 
+## 2026-12-26
+- Synced the High Season Calendar sheet: 3 new nights (Innellea x Sinner at Kookay, Jan 2, with ticket link; Adam Ten, Meloko, Reef Kopel at Be Tulum, Jan 4; Vintage Culture, Luch, Borey at Be Tulum, Jan 6).
+- The two Be Tulum nights are tables only, so their cards show a single "Table inquiries" button (no tickets). Real flyers added for both.
+- Toni B & Tiago Dima at Kuul (Jan 3): new Kuul Frequency flyer, time now 12:00 PM to 1:00 AM, full lineup and Sound Lab Showcase added.
+- Innellea x Sinner has no flyer yet (the file in the Drive folder is empty), so it shows a designed card until a real one arrives.
+- Events without a flyer no longer try to load a missing background image.
+
 ## 2026-12-23
 - Applied Hector's answers on the open calendar items: start times now follow the flyers (Cocoon 3:00 PM, Summerians doors 7:00 PM), Pyramid and Korolova at Zamna on the Beach now start at noon, and 7 Realms (Kuul, Jan 5) starts at noon.
 - Cheetah Print (Papaya Playa Project, Jan 5): the "View tables" map is now the Tier 2 map with the updated prices.
@@ -23,3 +30,24 @@ Kept for client reporting and records. Newest first.
 ## 2026-12-18
 - Synced the High Season Calendar sheet: 13 new nights (Betical/Somma/Uvita, Pablo Fierro x Go Deeva, Toni B & Tiago Dima at Kuul, Pyramid World Tour, KOLO, Bontan & Yamagucci, Day Care Pool Party, Gordo at El Agavero, Visionari at Kookay, DJ Tennis, Acid Pauli, Malive, Super Flu).
 - Real flyers for Arodes and Yamagucci. Ticket links added for Gardens of Babylon and Solomun.
+
+## Earlier work (from the project history)
+
+### 2026-12-08 to 2026-12-02
+- 12/08: Sheet sync (Monkey Safari, Hotlap, Luciano & Friends), Mandala ticket links on every Bagatelle and Bonbonniere night, new Casa Malca NYE flyer.
+- 12/02: Table maps for Bonbonniere, Tehmplo (Solomun), Nomade NYE and Cheetah Print; added Papaya Playa Project Saturdays plus Bonbonniere and Kookay nights on Dec 27 to 29 and Jan 3; refreshed NYE Papaya Playa Project, Scenarios, Maxi Meraki and Tripolism flyers.
+
+### November 2026
+- 11/29: Added NYE at Kookay (Dixon) with flyer and ticket link; the Nights list now hides nights that already happened.
+- 11/27: New inquiry pop-up on table, ticket and reservation buttons: date range calendar, people stepper, name and email, and a full WhatsApp message drafted for the guest (also sent by email). VAURA banner on the home page.
+- 11/26: Hector's own booking engine connected to the villas (on-site dates and guests search, villa pages check dates in place). Sheet updates for Nomade, Papaya and Tuluminecto. Desktop Nights section is one scrolling row, 4 across, with arrows. Home season scroller trimmed to 5 featured dates.
+- 11/25: Added the boat charter fleet with every Drive photo (68), swipe gallery and catamaran hero. Added 35 Beach Please villas with tracked booking links, area filter and flyers. Updated events from the Nov 25 calendar, official Lee Burridge flyer, refreshed Pendulum flyer. Removed Giegling, Hugel and Signature events and one boat (Aquaman). Home featured dates row.
+- 11/23: Removed Casa Jaguar events, flyers and portal references. Fixed landing on /#services from other pages.
+- 11/22: "View tables" button with Zamna, Bagatelle and &ME table maps.
+- 11/18: Synced events with the updated calendar (Afrodise, Mahmut Orhan, Iluminal, Ahau NYE, new flyers for Por Que No, Monolink, Cheetah Print). Google tag added to every page. Agent accounts, referral links (/ref/name), reservation times and agent commissions in the portal. Ahau NYE White Party flyer.
+- 11/16: Portal gets reservations, commissions with collection tracking and an action-item register. Added Joezi, Darco, Por Que No Festival and Monolink.
+- 11/11: Team log portal for Hector (login, client log, follow-ups, CSV export) on a Supabase backend, with the email allowlist enforced in the database. Video flyers for Renaissance NYE, &ME and Cheetah Print. Casa Jaguar Thursdays and NYE (later removed 11/23). Team login moved under the divider in the mobile footer.
+- 11/10: Added Cheetah Print, Franky Rizardo, Marco Carola and Le Tropical NYE. Adriatique X: FOREVER video flyer. Night cards show flyers at their own shape with no letterbox.
+- 11/09: Added Casa Jaguar 15th Anniversary and Maxi Meraki at Bonbonniere.
+- 11/08: Site now served from connectedtulum.com root with CNAME. Link preview card (og image). Added coming-soon nights from Hector's call (Amnesia, Bagatelle, Day Zero after party). Contact page: VAURA widget, hours open all day, &ME direct link, official Zamna seller line, Beyond Tulum destinations. Equal-height night cards on desktop.
+- 11/03: Mobile swipe carousels for card lists with dots and "View all". 7 real villas with resized photos, grid index and carousel.
