@@ -2,6 +2,10 @@
 
 Kept for client reporting and records. Newest first.
 
+## 2026-12-28
+- Innellea at Kookay (Jan 2): the real flyer arrived, so the card now shows it instead of the designed placeholder. Title now "Sinner presents Innellea", with the full lineup (Vite + Miganova, Dogma, Ermakova, Makiato, Negrinm).
+- Solomun at Tehmplo (Jan 7): new full lineup flyer, support from Kimonos, Luch and Dualité added.
+
 ## 2026-12-26
 - Synced the High Season Calendar sheet: 3 new nights (Innellea x Sinner at Kookay, Jan 2, with ticket link; Adam Ten, Meloko, Reef Kopel at Be Tulum, Jan 4; Vintage Culture, Luch, Borey at Be Tulum, Jan 6).
 - The two Be Tulum nights are tables only, so their cards show a single "Table inquiries" button (no tickets). Real flyers added for both.
