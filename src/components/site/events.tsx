@@ -126,7 +126,11 @@ function Poster({ e }: { e: TEvent }) {
   );
 }
 
+// Dinner nights ("Dinner only", "Dinner + party") never show prices on the site.
+export const hidePrices = (e: TEvent) => /dinner/i.test(e.type ?? "");
+
 export function Prices({ e }: { e: TEvent }) {
+  if (hidePrices(e)) return null;
   if (!e.prices?.length && !e.table && !e.priceNote) return null;
   return (
     <div className="ev__pr">
@@ -348,7 +352,7 @@ export function Calendar() {
             <div>
               <b>{evName(e)}</b>
               <span>{e.venue}{e.type ? ` · ${e.type}` : ""}{e.time ? ` · ${e.time}` : ""}{e.lineup ? ` · ${e.lineup}` : ""}</span>
-              {e.prices?.length ? <span className="cal__pr">{e.prices.map((p) => `${p.label} ${mxn(p.mxn)}`).join("  ·  ")}</span> : null}
+              {e.prices?.length && !hidePrices(e) ? <span className="cal__pr">{e.prices.map((p) => `${p.label} ${mxn(p.mxn)}`).join("  ·  ")}</span> : null}
             </div>
             <div className="cal__btns">
               {e.ready ? <TicketBtn e={e} className="cta-ticket cta-ticket--sm" /> : <span className="cal__soon mono">Details soon</span>}
