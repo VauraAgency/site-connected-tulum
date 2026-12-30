@@ -2,6 +2,11 @@
 
 Kept for client reporting and records. Newest first.
 
+## 2026-12-29
+- Synced the High Season Calendar sheet: added Sunday Brunch at Chiringuito Tulum (Piedra Ladrillo), every Sunday from Jan 3 to Feb 28 (9 nights), 12:00 PM to 6:00 PM, with the brunch flyer. Cards use a single "Request a reservation" button (WhatsApp), no tickets.
+- Checked the Drive folders for new artwork: no new flyer yet for Guy Mantzur (Dec 29) or Nevermind by Ten Ibiza (Jan 15), so those two keep the placeholder flyer.
+- The sheet no longer lists nights before Dec 29 (rows were cleared by the client). The site is unchanged for those.
+
 ## 2026-12-28
 - Innellea at Kookay (Jan 2): the real flyer arrived, so the card now shows it instead of the designed placeholder. Title now "Sinner presents Innellea", with the full lineup (Vite + Miganova, Dogma, Ermakova, Makiato, Negrinm).
 - Solomun at Tehmplo (Jan 7): new full lineup flyer, support from Kimonos, Luch and Dualité added.
